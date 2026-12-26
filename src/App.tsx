@@ -1,3 +1,4 @@
+import Transport from './Transport'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 const assets = {
@@ -288,29 +289,72 @@ function Other() {
     <section className="mt-[14px]">
       <SectionTitle title="Other" icon="dots" arrow="other" />
       <ul className="relative mt-[25px] h-[306px] rounded-[13px] bg-white">
-        {otherTiles.map(({ label, name, x, top, labelTop, wrapper, art, link }) => {
-          const icon = <span className={`relative block overflow-hidden ${wrapper}`}><Art name={name} className={art ?? 'size-full object-cover'} /></span>
-          return (
-            <li key={name + label} className="absolute inset-y-0 w-[24%] -translate-x-1/2" style={{ left: `${x}%` }}>
-              {link ? (
-                <a href="#/transport" aria-label="Transport" style={{ top: top - 2 }} className="absolute left-1/2 flex h-[44px] -translate-x-1/2 items-center rounded-[4px] focus-visible:outline-[#1a5657]">{icon}</a>
-              ) : (
-                <span className="absolute left-1/2 -translate-x-1/2" style={{ top }}>{icon}</span>
-              )}
-              <span className="font-light-face absolute inset-x-0 text-center text-[12px] leading-[18px] min-[390px]:whitespace-nowrap" style={{ top: labelTop }}>{label}</span>
-            </li>
-          )
-        })}
+        {otherTiles.map(
+          ({ label, name, x, top, labelTop, wrapper, art }) => {
+            const isTransportTile = name === 'transport'
+
+            const icon = (
+              <span className={`relative block overflow-hidden ${wrapper}`}>
+                <Art
+                  name={name}
+                  className={art ?? 'size-full object-cover'}
+                />
+              </span>
+            )
+
+            return (
+              <li
+                key={name + label}
+                className={`absolute inset-y-0 w-[24%] -translate-x-1/2 ${
+                  isTransportTile ? 'z-50 cursor-pointer' : ''
+                }`}
+                style={{ left: `${x}%` }}
+                onClick={
+                  isTransportTile
+                    ? () => {
+                        window.location.hash = '/transport'
+                      }
+                    : undefined
+                }
+                onKeyDown={
+                  isTransportTile
+                    ? (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          window.location.hash = '/transport'
+                        }
+                      }
+                    : undefined
+                }
+                role={isTransportTile ? 'link' : undefined}
+                tabIndex={isTransportTile ? 0 : undefined}
+              >
+                <span
+                  className="absolute left-1/2 -translate-x-1/2"
+                  style={{ top }}
+                >
+                  {icon}
+                </span>
+
+                <span
+                  className="font-light-face absolute inset-x-0 text-center text-[12px] leading-[18px] min-[390px]:whitespace-nowrap"
+                  style={{ top: labelTop }}
+                >
+                  {label}
+                </span>
+              </li>
+            )
+          }
+        )}
       </ul>
     </section>
   )
 }
-
 const isTransport = () => window.location.hash === '#/transport'
 
 export default function App() {
   const [transport, setTransport] = useState(isTransport)
-  const destination = useRef<HTMLElement>(null)
+  // const destination = useRef<HTMLElement>(null)
   useEffect(() => {
     const onRoute = () => setTransport(isTransport())
     window.addEventListener('hashchange', onRoute)
@@ -318,10 +362,10 @@ export default function App() {
   }, [])
   useEffect(() => {
     document.title = transport ? 'Transport' : 'Student Dashboard'
-    if (transport) destination.current?.focus()
+    // if (transport) destination.current?.focus()
   }, [transport])
 
-  if (transport) return <main ref={destination} aria-label="Transport" tabIndex={-1} className="min-h-dvh w-full bg-white outline-none" />
+  if (transport) return <Transport />
 
   return (
     <div className="min-h-dvh w-full bg-[#f0f0f0] text-black">
