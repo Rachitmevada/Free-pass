@@ -146,7 +146,7 @@ export default function Transport() {
     top: 130,
     width: 330,
     fontFamily: "'Plus Jakarta Sans',sans-serif",
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 600,
     lineHeight: "23px",
     color: "#000",
@@ -160,34 +160,34 @@ export default function Transport() {
           </div>
 
           <div className={abs} style={{ left: 4, top: 185, width: 380 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, lineHeight: "16px" }}>Pickup Point</div>
-            <div className="tr-round" style={{ fontSize: 16, fontWeight: 600, lineHeight: "22px", whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Pickup Point</div>
+            <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px", whiteSpace: "nowrap" }}>
               Gathaman Patiya - <span style={{ fontWeight: 100 }}>ગાથામણ પાટિયા</span>
             </div>
           </div>
           <div className={abs} style={{ left: 4, top: 230, width: 380 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, lineHeight: "16px" }}>Shift &amp; Timings</div>
-            <div className="tr-round" style={{ fontSize: 16, fontWeight: 600, lineHeight: "22px" }}>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Shift &amp; Timings</div>
+            <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>
               Shift-1 (Morning Shift)(09:00 AM to 04:00 PM)
             </div>
           </div>
           <div className={abs} style={{ left: 4, top: 280, width: 380 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, lineHeight: "16px" }}>Duration</div>
-            <div className="tr-round" style={{ fontSize: 16, fontWeight: 600, lineHeight: "22px" }}>01-01-2027 to 30-06-2027</div>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Duration</div>
+            <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>01-01-2027 to 30-06-2027</div>
           </div>
           <div className={abs} style={{ left: 4, top: 325, width: 380 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, lineHeight: "16px", fontFamily: "Poppins,sans-serif" }}>Route</div>
-            <div className="tr-round" style={{ fontSize: 16, fontWeight: 600, lineHeight: "22px" }}>R007 - SPU-Palanpur 2</div>
+            <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px", fontFamily: "Poppins,sans-serif" }}>Route</div>
+            <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>R007 - SPU-Palanpur 2</div>
           </div>
 
           {/* Fees */}
           {[
-            { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#378edf", size: 16 },
+            { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#0c5191", size: 16 },
             { left: 113, label: "Fees Paid", value: "₹ 10,500", color: "#1dca0b", size: 16 },
             { left: 197, label: "Pending Amount", value: "₹ 0", color: "#000", size: 18 },
           ].map((f) => (
             <div key={f.label} className={abs} style={{ left: f.left, top: 375, whiteSpace: "nowrap" }}>
-              <div style={{ fontSize: 14, fontWeight: 600, lineHeight: "23px" }}>{f.label}</div>
+              <div style={{ fontSize: 15, fontWeight: 600, lineHeight: "23px" }}>{f.label}</div>
               <div style={{ fontFamily: "'Arial Rounded MT Bold',Arial,sans-serif", fontSize: f.size, lineHeight: "23px", color: f.color }}>{f.value}</div>
             </div>
           ))}
