@@ -102,7 +102,7 @@ function Semester({ fees = false }: { fees?: boolean }) {
 
 function StudentHeader() {
   return (
-    <header className="flex h-[109px] items-center gap-[17px] bg-black pr-[15px] pl-[20px] pt-[45px] text-white">
+    <header className="flex h-[79px] items-center gap-[17px] bg-black pr-[15px] pl-[20px] pt-[-15px] text-white">
       <Portrait name="student" initials="RM" className="size-[44px] bg-white" />
       <div className="min-w-0 flex-1">
         <h1 className="max-w-[294px] truncate bg-[linear-gradient(90deg,#ffe71f_6.209%,#de0101_43.79%,white_75.072%)] bg-clip-text text-[18px] leading-[27px] text-transparent">HI, MEVADA RACHIT JITENDRA...</h1>
