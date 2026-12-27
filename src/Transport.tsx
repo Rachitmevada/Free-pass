@@ -92,7 +92,7 @@ export default function Transport() {
   className={abs}
   style={{
     left: 70,
-    top: 223,
+    top: 235,
     width: 332,
     height: 57,
     boxSizing: "border-box",
@@ -171,26 +171,54 @@ export default function Transport() {
               Shift-1 (Morning Shift)(09:00 AM to 04:00 PM)
             </div>
           </div>
-          <div className={abs} style={{ left: 4, top: 280, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 295, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Duration</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>01-01-2027 to 30-06-2027</div>
           </div>
-          <div className={abs} style={{ left: 4, top: 325, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 335, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px", fontFamily: "Poppins,sans-serif" }}>Route</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>R007 - SPU-Palanpur 2</div>
           </div>
 
           {/* Fees */}
-          {[
+          {/* {[
             { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#0c5191", size: 16 },
-            { left: 113, label: "Fees Paid", value: "₹ 10,500", color: "#1dca0b", size: 16 },
+            { left: 113, label: "Fees Paid", value: "₹ 10,500", color: "#1dca0b", size: 16},
             { left: 197, label: "Pending Amount", value: "₹ 0", color: "#000", size: 18 },
           ].map((f) => (
             <div key={f.label} className={abs} style={{ left: f.left, top: 375, whiteSpace: "nowrap" }}>
               <div style={{ fontSize: 15, fontWeight: 600, lineHeight: "23px" }}>{f.label}</div>
               <div style={{ fontFamily: "'Arial Rounded MT Bold',Arial,sans-serif", fontSize: f.size, lineHeight: "23px", color: f.color }}>{f.value}</div>
             </div>
-          ))}
+          ))} */}
+
+          {/* Fees */}
+{[
+  { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#0c5191", size: 16 },
+  { left: 113, label: "Fees Paid", value: "₹ 10,500", color: "#1dca0b", size: 16 },
+  { left: 197, label: "Pending Amount", value: "₹ 0", color: "#000", size: 18 },
+].map((f) => (
+  <div
+    key={f.label}
+    className={abs}
+    style={{ left: f.left, top: 375, whiteSpace: "nowrap" }}
+  >
+    <div style={{ fontSize: 15, fontWeight: 500, lineHeight: "23px" }}>
+      {f.label}
+    </div>
+    <div
+      style={{
+        fontFamily: "'Arial Rounded MT Bold', Arial, sans-serif",
+        fontSize: f.size,
+        fontWeight: 700,
+        lineHeight: "23px",
+        color: f.color,
+      }}
+    >
+      {f.value}
+    </div>
+  </div>
+))}
         </div>
 
         {/* Live date & time */}
