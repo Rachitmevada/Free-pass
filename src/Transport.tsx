@@ -45,9 +45,9 @@ export default function Transport() {
   return (
     <div className="tr-root relative overflow-hidden bg-[#e7e7e7]" style={{ width: 430, height: 894 }}>
       <style>{FONT_CSS}</style>
-      <div className={abs} style={{ left: 0, top: 0, width: 412, height: 865, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+      <div className={abs} style={{ left: 4, top: 0, width: 412, height: 865, transform: `scale(${scale})`, transformOrigin: "top left" }}>
         {/* Header */}
-        <div className={`${abs} bg-black`} style={{ left: 0, top: 0, width: 417, height: 64 }} />
+        <div className={`${abs} bg-black`} style={{ left: -4, top: 0, width: 417, height: 64 }} />
         <button
           type="button"
           aria-label="Back"

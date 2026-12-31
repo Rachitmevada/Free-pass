@@ -1,264 +1,329 @@
-const BUS_PASS_URL = "#/transport";
-
-
+const BUS_PASS_URL = '#/transport'
+const abs = 'absolute'
+const roundedFont = '"M PLUS Rounded 1c", "Inter", system-ui, sans-serif'
 
 const receipts = [
-
-  { date: "05-07-2026", id: "2026/S/01620" },
-
-  { date: "30-12-2027", id: "2027/S/01620" },
-
-] as const;
-
-
-
-const roundedFont = '"M PLUS Rounded 1c", "Inter", system-ui, sans-serif';
-
-
+  { date: '05-07-2026', id: '2026/S/01620' },
+  { date: '30-12-2027', id: '2027/S/01620' },
+] as const
 
 function CalendarIcon() {
-
   return (
-
     <svg
-
       aria-hidden="true"
-
-      className="absolute left-[5px] top-[5px]"
-
       width="10"
-
       height="10"
-
       viewBox="0 0 10 10"
-
       fill="none"
-
+      style={{ position: 'absolute', left: 5, top: 5 }}
     >
-
       <rect x=".5" y="1.7" width="9" height="7.8" rx=".7" stroke="currentColor" />
-
       <path d="M.5 3.5h9M2.1.8v1.7M7.9.8v1.7" stroke="currentColor" />
-
     </svg>
-
-  );
-
+  )
 }
-
-
 
 function ReceiptCard({ receipt }: { receipt: (typeof receipts)[number] }) {
+  const smallText: React.CSSProperties = {
+    position: 'absolute',
+    left: 14,
+    top: 80,
+    fontSize: 12,
+    lineHeight: '16px',
+    color: '#4d5a6a',
+    whiteSpace: 'nowrap',
+  }
 
   return (
-
     <article
-
       aria-label={`Receipt ${receipt.id}`}
-
-      className="relative h-[139px] rounded-[10px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
-
+      style={{
+        position: 'relative',
+        height: 139,
+        borderRadius: 10,
+        background: '#fff',
+        boxShadow: '0 1px 4px rgba(0,0,0,.25)',
+      }}
     >
-
-      <div className="absolute left-[12px] top-[8px] h-[21px] w-[87px] rounded-[4px] bg-[#f6fffe] text-[#417d76]">
-
+      <div
+        style={{
+          position: 'absolute',
+          left: 12,
+          top: 8,
+          width: 87,
+          height: 21,
+          borderRadius: 4,
+          background: '#f6fffe',
+          color: '#417d76',
+        }}
+      >
         <CalendarIcon />
-
-        <span className="absolute left-[18px] top-[2px] whitespace-nowrap text-[11px] font-medium leading-[16px]">
-
+        <span
+          style={{
+            position: 'absolute',
+            left: 18,
+            top: 2,
+            fontSize: 11,
+            fontWeight: 500,
+            lineHeight: '16px',
+            whiteSpace: 'nowrap',
+          }}
+        >
           {receipt.date}
-
         </span>
-
       </div>
 
-
-
-      <div className="absolute right-[7px] top-[7px] h-[21px] w-[87px] whitespace-nowrap rounded-[4px] bg-[#fff9e1] pl-[6px] pt-[3px] text-[11px] font-medium leading-[15px] text-[#ff9634]">
-
+      <div
+        style={{
+          position: 'absolute',
+          right: 7,
+          top: 7,
+          width: 87,
+          height: 21,
+          boxSizing: 'border-box',
+          padding: '3px 0 0 6px',
+          borderRadius: 4,
+          background: '#fff9e1',
+          color: '#ff9634',
+          fontSize: 11,
+          fontWeight: 500,
+          lineHeight: '15px',
+          whiteSpace: 'nowrap',
+        }}
+      >
         {receipt.id}
-
       </div>
 
-
-
-      <p className="absolute left-[14px] top-[26px] m-0 text-[21px] font-medium leading-[31px] text-[#304c6e]">
-
+      <p
+        style={{
+          position: 'absolute',
+          left: 14,
+          top: 26,
+          margin: 0,
+          color: '#304c6e',
+          fontSize: 21,
+          fontWeight: 500,
+          lineHeight: '31px',
+        }}
+      >
         ₹ 10,500
-
       </p>
 
-      <p className="absolute right-[12px] top-[29px] m-0 whitespace-nowrap text-[19px] font-medium leading-[28px] text-black">
-
+      <p
+        style={{
+          position: 'absolute',
+          right: 12,
+          top: 29,
+          margin: 0,
+          color: '#000',
+          fontSize: 19,
+          fontWeight: 500,
+          lineHeight: '28px',
+          whiteSpace: 'nowrap',
+        }}
+      >
         E - Online
-
       </p>
 
-
-
-      <p className="absolute left-[14px] top-[58px] m-0 text-[13px] font-medium leading-[19px] text-[#304c6e]">
-
-        (<em className="font-normal" style={{ fontFamily: "Arial, sans-serif" }}>Gathaman Patiya</em>)
-
+      <p
+        style={{
+          position: 'absolute',
+          left: 14,
+          top: 58,
+          margin: 0,
+          color: '#304c6e',
+          fontSize: 13,
+          lineHeight: '19px',
+        }}
+      >
+        (<em style={{ fontFamily: 'Arial, sans-serif' }}>Gathaman Patiya</em>)
       </p>
 
-
-
-      <div className="absolute left-[14px] top-[80px] whitespace-nowrap text-[13px] font-light leading-[16px] text-[#4d5a6a]">
-
+      <div style={smallText}>
         <div>Payment Details:</div>
-
-        <div>Refrence No: <span className="font-normal">5058429007</span></div>
-
-        <div>Refrence Date: <span className="font-normal">{receipt.date}</span></div>
-
+        <div>Refrence No: 5058429007</div>
+        <div>Refrence Date: {receipt.date}</div>
       </div>
 
-
-
-      <span className="absolute right-[8px] top-[115px] inline-flex h-[21px] w-[86px] items-center justify-center rounded-full bg-[#00d0b8] text-[11px] font-medium leading-[16px] text-white">
-
+      <span
+        style={{
+          position: 'absolute',
+          right: 8,
+          top: 115,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 86,
+          height: 21,
+          borderRadius: 20,
+          background: '#00d0b8',
+          color: '#fff',
+          fontSize: 11,
+          fontWeight: 500,
+        }}
+      >
         Download
-
       </span>
-
     </article>
-
-  );
-
+  )
 }
-
-
 
 export default function TransportReceipt() {
-
   return (
-
     <main
-
-      className="relative isolate mx-auto min-h-[865px] w-full max-w-[412px] bg-[#e7e7e7] text-black"
-
-      style={{ fontFamily: roundedFont }}
-
+      style={{
+        position: 'relative',
+        isolation: 'isolate',
+        width: '100%',
+        maxWidth: 390,
+        minHeight: '100dvh',
+        margin: '0 auto',
+        overflowX: 'hidden',
+        background: '#e7e7e7',
+        color: '#000',
+        fontFamily: roundedFont,
+      }}
     >
+      <style>
+        {`
+          @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=M+PLUS+Rounded+1c:wght@300;400;500;800&display=swap");
+          * { box-sizing: border-box; }
+        `}
+      </style>
 
-      <style>{`
-
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=M+PLUS+Rounded+1c:wght@300;400;500;800&display=swap");
-
-      `}</style>
-
-
-
-      <header className="relative h-[64px] bg-black text-white">
-
+      <header style={{ position: 'relative', height: 64, background: '#000', color: '#fff' }}>
         <a
-
           href={BUS_PASS_URL}
-
           aria-label="Back to Bus Pass"
-
-          className="absolute left-[7px] top-[10px] flex h-[44px] w-[44px] items-center justify-center text-white"
-
+          style={{
+            position: 'absolute',
+            left: 7,
+            top: 10,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 44,
+            height: 44,
+            color: '#fff',
+          }}
         >
-
           <svg
-
             aria-hidden="true"
-
             width="16"
-
             height="16"
-
             viewBox="0 0 16 16"
-
             fill="none"
-
             stroke="currentColor"
-
             strokeWidth="2"
-
             strokeLinecap="round"
-
             strokeLinejoin="round"
-
           >
-
             <path d="M14 8H2m6-6L2 8l6 6" />
-
           </svg>
-
         </a>
 
-        <h1 className="absolute left-[62px] top-[21px] m-0 whitespace-nowrap text-[19px] font-extrabold leading-[22px]">
-
+        <h1
+          style={{
+            position: 'absolute',
+            left: 62,
+            top: 21,
+            margin: 0,
+            fontSize: 19,
+            fontWeight: 800,
+            lineHeight: '22px',
+            whiteSpace: 'nowrap',
+          }}
+        >
           Transport Summary
-
         </h1>
 
-        <span className="absolute right-[19px] top-[21px] whitespace-nowrap text-[16px] font-medium leading-[22px]">
-
+        <span
+          style={{
+            position: 'absolute',
+            right: 15,
+            top: 21,
+            fontSize: 15,
+            fontWeight: 500,
+            lineHeight: '22px',
+            whiteSpace: 'nowrap',
+          }}
+        >
           Pay Fees
-
         </span>
-
       </header>
 
-
-
-      <nav aria-label="Transport" className="relative h-[59px]">
-
+      <nav aria-label="Transport" style={{ position: 'relative', height: 59 }}>
         <a
-
           href={BUS_PASS_URL}
-
-          className="absolute left-[23px] top-[11px] whitespace-nowrap text-[14px] font-medium leading-[21px] text-[rgba(48,76,110,0.55)] no-underline"
-
+          style={{
+            position: 'absolute',
+            left: 20,
+            top: 11,
+            color: 'rgba(48,76,110,.55)',
+            fontSize: 14,
+            fontWeight: 500,
+            lineHeight: '21px',
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+          }}
         >
-
           Bus Pass
-
         </a>
 
-
-
         <span
-
           aria-current="page"
-
-          className="absolute left-[111px] top-[11px] flex h-[32px] w-[94px] items-start gap-[8px] border-b-2 border-black pl-px text-[17px] leading-[21px] text-[#304c6e]"
-
-          style={{ fontFamily: '"Inter", system-ui, sans-serif' }}
-
+          style={{
+            position: 'absolute',
+            left: 100,
+            top: 11,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 8,
+            width: 94,
+            height: 32,
+            paddingLeft: 1,
+            borderBottom: '2px solid #000',
+            color: '#304c6e',
+            fontFamily: 'Inter, system-ui, sans-serif',
+            fontSize: 17,
+            lineHeight: '21px',
+          }}
         >
-
           Receipt
-
-          <span className="mt-[2px] inline-flex h-[21px] w-[21px] shrink-0 items-center justify-center rounded-full bg-[#4d5a6a] text-[14px] font-bold text-white">
-
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              width: 21,
+              height: 21,
+              marginTop: 2,
+              borderRadius: '50%',
+              background: '#4d5a6a',
+              color: '#fff',
+              fontSize: 14,
+              fontWeight: 700,
+            }}
+          >
             2
-
           </span>
-
         </span>
-
       </nav>
 
-
-
-      <section aria-label="Receipts" className="ml-[13px] mr-[14px] grid gap-[17px]">
-
+      <section
+        aria-label="Receipts"
+        style={{
+          display: 'grid',
+          gap: 14,
+          marginLeft: 11,
+          marginRight: 11,
+        }}
+      >
         {receipts.map((receipt) => (
-
           <ReceiptCard key={receipt.id} receipt={receipt} />
-
         ))}
-
       </section>
-
     </main>
-
-  );
-
+  )
 }
-
