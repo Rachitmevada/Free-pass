@@ -43,11 +43,11 @@ export default function Transport() {
   const scale = 424 / 412; // design frame is 412 x 865, fitted to 424 x 924
 
   return (
-    <div className="tr-root relative overflow-hidden bg-[#e7e7e7]" style={{ width: 424, height: 894 }}>
+    <div className="tr-root relative overflow-hidden bg-[#e7e7e7]" style={{ width: 430, height: 894 }}>
       <style>{FONT_CSS}</style>
       <div className={abs} style={{ left: 0, top: 0, width: 412, height: 865, transform: `scale(${scale})`, transformOrigin: "top left" }}>
         {/* Header */}
-        <div className={`${abs} bg-black`} style={{ left: 0, top: 0, width: 412, height: 64 }} />
+        <div className={`${abs} bg-black`} style={{ left: 0, top: 0, width: 417, height: 64 }} />
         <button
           type="button"
           aria-label="Back"
@@ -66,15 +66,77 @@ export default function Transport() {
           Pay Fees
         </div>
 
-        {/* Tabs */}
+        {/* Tabs
         <div className={`${abs} tr-round text-black`} style={{ left: 16, top: 72, fontSize: 18, fontWeight: 500, lineHeight: "27px" }}>Bus Pass</div>
         <div className={`${abs} bg-black`} style={{ left: 17, top: 105, width: 74, height: 2 }} />
-        <div className={abs} style={{ left: 124, top: 77, fontSize: 14, lineHeight: "17px", color: "rgba(0,0,0,.5)" }}>Receipt</div>
-        <div className={`${abs} flex items-center justify-center rounded-full text-white`} style={{ left: 181, top: 77, width: 21, height: 21, background: "#6d6d6d", fontSize: 14, fontWeight: 700 }}>2</div>
+        <div className={abs} style={{ left: 124, top: 77, fontSize: 13, lineHeight: "17px",fontWeight: 500, color: "rgba(25, 41, 67, 0.5)" }}>Receipt</div>
+        <div className={`${abs} flex items-center justify-center rounded-full text-white`} style={{ left: 181, top: 74, width: 21, height: 21, background: "#2c354d", fontSize: 14, fontWeight: 700 }}>2</div> */}
 
+{/* Tabs */}
+<div
+  className={`${abs} tr-round text-black`}
+  style={{
+    left: 16,
+    top: 72,
+    fontSize: 18,
+    fontWeight: 500,
+    lineHeight: '27px',
+  }}
+>
+  Bus Pass
+</div>
+
+<div
+  className={`${abs} bg-black`}
+  style={{ left: 17, top: 105, width: 74, height: 2 }}
+/>
+
+<a
+  href="#/transport/receipt"
+  aria-label="Open receipts, 2 receipts"
+  className={`${abs} block text-decoration-none`}
+  style={{
+    left: 124,
+    top: 74,
+    width: 78,
+    height: 21,
+    color: 'rgba(25, 41, 67, 0.5)',
+    textDecoration: 'none',
+  }}
+>
+  <span
+    style={{
+      position: 'absolute',
+      left: 0,
+      top: 3,
+      fontSize: 13,
+      lineHeight: '17px',
+      fontWeight: 500,
+      whiteSpace: 'nowrap',
+    }}
+  >
+    Receipt
+  </span>
+
+  <span
+    className="flex items-center justify-center rounded-full text-white"
+    style={{
+      position: 'absolute',
+      left: 57,
+      top: 0,
+      width: 21,
+      height: 21,
+      background: '#2c354d',
+      fontSize: 14,
+      fontWeight: 700,
+    }}
+  >
+    2
+  </span>
+</a>
         {/* Bus pass card */}
-        <div className={`${abs} overflow-hidden`} style={{ left: 5, top: 112, width: 402, height: 458, borderRadius: 12 }}>
-          <img src="/assets/pass-bg.png" alt="" className={abs} style={{ left: -2, top: 0, width: 409, height: 488, objectFit: "cover" }} />
+        <div className={`${abs} overflow-hidden`} style={{ left: 5, top: 112, width: 402, height: 500, borderRadius: 12 }}>
+          <img src="/assets/pass-bg.png" alt="" className={abs} style={{ left: -2, top: 0, width: 409, height: 500, objectFit: "cover" }} />
 
           {/* Ellipse 34635: dark blurred glow, strongest blur at top/outer edge */}
           <div
@@ -92,7 +154,7 @@ export default function Transport() {
   className={abs}
   style={{
     left: 70,
-    top: 235,
+    top: 245,
     width: 332,
     height: 57,
     boxSizing: "border-box",
@@ -143,10 +205,11 @@ export default function Transport() {
   className={abs}
   style={{
     left: 6,
-    top: 130,
+    top: 140,
     width: 330,
     fontFamily: "'Plus Jakarta Sans',sans-serif",
-    fontSize: 19,
+    letterSpacing: '0.1em',
+    fontSize: 16,
     fontWeight: 600,
     lineHeight: "23px",
     color: "#000",
@@ -155,27 +218,27 @@ export default function Transport() {
 >
   MEVADA RACHIT JITENDRABHAI
 </div>
-          <div className={abs} style={{ left: 4, top: 160, fontSize: 16, fontWeight: 500, lineHeight: "19px", color: "#000", whiteSpace: "nowrap" }}>
+          <div className={abs} style={{ left: 4, top: 170, fontSize: 16, fontWeight: 500, lineHeight: "19px", color: "#000", whiteSpace: "nowrap" }}>
             (Sem - 4 | 26011030110016 | SPCE-CE-4)
           </div>
 
-          <div className={abs} style={{ left: 4, top: 185, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 198, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Pickup Point</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px", whiteSpace: "nowrap" }}>
               Gathaman Patiya - <span style={{ fontWeight: 100 }}>ગાથામણ પાટિયા</span>
             </div>
           </div>
-          <div className={abs} style={{ left: 4, top: 230, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 245, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Shift &amp; Timings</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>
               Shift-1 (Morning Shift)(09:00 AM to 04:00 PM)
             </div>
           </div>
-          <div className={abs} style={{ left: 4, top: 295, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 313, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px" }}>Duration</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>01-01-2027 to 30-06-2027</div>
           </div>
-          <div className={abs} style={{ left: 4, top: 335, width: 380 }}>
+          <div className={abs} style={{ left: 4, top: 356, width: 380 }}>
             <div style={{ fontSize: 13, fontWeight: 500, lineHeight: "16px", fontFamily: "Poppins,sans-serif" }}>Route</div>
             <div className="tr-round" style={{ fontSize: 17, fontWeight: 600, lineHeight: "22px" }}>R007 - SPU-Palanpur 2</div>
           </div>
@@ -194,14 +257,14 @@ export default function Transport() {
 
           {/* Fees */}
 {[
-  { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#0c5191", size: 16 },
+  { left: 4, label: "Fees amount", value: "₹ 10,500", color: "#5695cf", size: 16 },
   { left: 113, label: "Fees Paid", value: "₹ 10,500", color: "#1dca0b", size: 16 },
   { left: 197, label: "Pending Amount", value: "₹ 0", color: "#000", size: 18 },
 ].map((f) => (
   <div
     key={f.label}
     className={abs}
-    style={{ left: f.left, top: 375, whiteSpace: "nowrap" }}
+    style={{ left: f.left, top: 400, whiteSpace: "nowrap" }}
   >
     <div style={{ fontSize: 15, fontWeight: 500, lineHeight: "23px" }}>
       {f.label}
@@ -222,10 +285,10 @@ export default function Transport() {
         </div>
 
         {/* Live date & time */}
-        <div className={`${abs} text-center`} style={{ left: 0, top: 587, width: 412, fontSize: 17, fontWeight: 600, lineHeight: "21px", color: "#003d76" }}>
+        <div className={`${abs} text-center`} style={{ left: 0, top: 628, width: 412, fontSize: 17, fontWeight: 600, lineHeight: "21px", color: "#003d76" }}>
           {formatDate(now)}
         </div>
-        <div className={`${abs} tr-round text-center`} style={{ left: 0, top: 608, width: 412, fontSize: 40, fontWeight: 700, lineHeight: "59px", color: "#003d76" }}>
+        <div className={`${abs} tr-round text-center`} style={{ left: 0, top: 645, width: 412, fontSize: 40, fontWeight: 700, lineHeight: "59px", color: "#003d76" }}>
           {formatTime(now)}
         </div>
       </div>

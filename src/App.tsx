@@ -1,6 +1,6 @@
-import Transport from './Transport'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-
+import Transport from './Transport'
+import TransportReceipt from './TransportReceipt'
 const assets = {
   student: '9e9a55499940ae9a.png',
   menu: 'b83411c5b84b6f3d.svg',
@@ -350,26 +350,72 @@ function Other() {
     </section>
   )
 }
-const isTransport = () => window.location.hash === '#/transport'
+// const isTransport = () => window.location.hash === '#/transport'
+
+// export default function App() {
+//   const [transport, setTransport] = useState(isTransport)
+//   // const destination = useRef<HTMLElement>(null)
+//   useEffect(() => {
+//     const onRoute = () => setTransport(isTransport())
+//     window.addEventListener('hashchange', onRoute)
+//     return () => window.removeEventListener('hashchange', onRoute)
+//   }, [])
+//   useEffect(() => {
+//     document.title = transport ? 'Transport' : 'Student Dashboard'
+//     // if (transport) destination.current?.focus()
+//   }, [transport])
+
+//   if (transport) return <Transport />
+
+//   return (
+//     <div className="min-h-dvh w-full bg-[#f0f0f0] text-black">
+//       <StudentHeader />
+//       <main className="pt-[9px] pr-[11px] pb-[18px] pl-[14px]">
+//         <Attendance />
+//         <PendingFees />
+//         <Timetable />
+//         <Lms />
+//         <CurrentMentor />
+//         <Other />
+//         <footer className="font-medium-face mt-[18px] text-center text-[14px] leading-[21px] text-[#979797]">App Version: 3.0.5</footer>
+//       </main>
+//     </div>
+//   )
+// }
+const getRoute = () => window.location.hash
 
 export default function App() {
-  const [transport, setTransport] = useState(isTransport)
-  // const destination = useRef<HTMLElement>(null)
+  const [route, setRoute] = useState(getRoute)
+
   useEffect(() => {
-    const onRoute = () => setTransport(isTransport())
+    const onRoute = () => setRoute(getRoute())
+
     window.addEventListener('hashchange', onRoute)
     return () => window.removeEventListener('hashchange', onRoute)
   }, [])
-  useEffect(() => {
-    document.title = transport ? 'Transport' : 'Student Dashboard'
-    // if (transport) destination.current?.focus()
-  }, [transport])
 
-  if (transport) return <Transport />
+  useEffect(() => {
+    if (route === '#/transport/receipt') {
+      document.title = 'Transport Receipt'
+    } else if (route === '#/transport') {
+      document.title = 'Transport'
+    } else {
+      document.title = 'Student Dashboard'
+    }
+  }, [route])
+
+  if (route === '#/transport/receipt') {
+    return <TransportReceipt />
+  }
+
+  if (route === '#/transport') {
+    return <Transport />
+  }
 
   return (
     <div className="min-h-dvh w-full bg-[#f0f0f0] text-black">
       <StudentHeader />
+
       <main className="pt-[9px] pr-[11px] pb-[18px] pl-[14px]">
         <Attendance />
         <PendingFees />
@@ -377,7 +423,10 @@ export default function App() {
         <Lms />
         <CurrentMentor />
         <Other />
-        <footer className="font-medium-face mt-[18px] text-center text-[14px] leading-[21px] text-[#979797]">App Version: 3.0.5</footer>
+
+        <footer className="font-medium-face mt-[18px] text-center text-[14px] leading-[21px] text-[#979797]">
+          App Version: 3.0.5
+        </footer>
       </main>
     </div>
   )
