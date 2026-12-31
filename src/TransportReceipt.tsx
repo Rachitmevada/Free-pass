@@ -175,7 +175,7 @@ export default function TransportReceipt() {
         position: 'relative',
         isolation: 'isolate',
         width: '100%',
-        maxWidth: 412,
+        maxWidth: 416,
         minHeight: '100dvh',
         margin: '0 auto',
         overflowX: 'hidden',
